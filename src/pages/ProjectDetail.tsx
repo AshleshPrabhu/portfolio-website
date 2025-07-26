@@ -119,16 +119,16 @@ export default function ProjectDetail() {
 
     return (
         <div className="min-h-screen bg-portfolio-bg text-portfolio-text-primary">
-        {/* Mobile Header */}
+        
         <MobileHeader />
         
-        {/* Desktop Layout */}
+
         <div className="flex">
             <PortfolioSidebar />
             <div className="flex-1 min-h-screen">
             <PortfolioHeader />
             <main className="p-6">
-                {/* Back Button */}
+                
                 <Button 
                 onClick={() => navigate("/")} 
                 variant="ghost" 
@@ -138,7 +138,7 @@ export default function ProjectDetail() {
                 Back to Portfolio
                 </Button>
 
-                {/* Project Header */}
+
                 <div className="mb-8">
                 <div className="aspect-video bg-portfolio-card rounded-lg overflow-hidden mb-6">
                     <img 
@@ -198,9 +198,8 @@ export default function ProjectDetail() {
                 </div>
                 </div>
 
-                {/* Project Details Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                {/* Project Info */}
+
                 <Card className="bg-gradient-card border-portfolio-border">
                     <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-portfolio-text-primary">
@@ -222,7 +221,7 @@ export default function ProjectDetail() {
                     </CardContent>
                 </Card>
 
-                {/* Key Features */}
+
                 <Card className="bg-gradient-card border-portfolio-border">
                     <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-portfolio-text-primary">
@@ -243,9 +242,8 @@ export default function ProjectDetail() {
                 </Card>
                 </div>
 
-                {/* Challenges & Learnings */}
+
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Challenges */}
                 <Card className="bg-gradient-card border-portfolio-border">
                     <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-portfolio-text-primary">
@@ -264,7 +262,6 @@ export default function ProjectDetail() {
                     </CardContent>
                 </Card>
 
-                {/* Learnings */}
                 <Card className="bg-gradient-card border-portfolio-border">
                     <CardHeader>
                     <CardTitle className="flex items-center gap-2 text-portfolio-text-primary">

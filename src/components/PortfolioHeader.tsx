@@ -32,7 +32,6 @@ export function PortfolioHeader() {
             ))}
             </nav>
 
-            {/* Filter */}
             <div className="flex items-center gap-4">
             <Select defaultValue="all">
                 <SelectTrigger className="w-48 bg-portfolio-card border-portfolio-border focus:border-portfolio-accent">

@@ -10,14 +10,13 @@ export function PortfolioSidebar() {
     ];
 
     const socialLinks = [
-        { icon: Github, href: "#", label: "GitHub" },
-        { icon: Linkedin, href: "#", label: "LinkedIn" },
+        { icon: Github, href: "https://github.com/AshleshPrabhu", label: "GitHub" },
+        { icon: Linkedin, href: "https://www.linkedin.com/in/ashlesh-prabhu-bb457b312/", label: "LinkedIn" },
         { icon: Twitter, href: "#", label: "Twitter" }
     ];
 
     return (
         <div className="w-80 min-h-screen bg-portfolio-sidebar border-r border-portfolio-border p-6 hidden lg:flex flex-col">
-        {/* Profile Section */}
         <div className="text-center mb-8">
             <Avatar className="w-32 h-32 mx-auto mb-4 shadow-accent">
             <AvatarImage src={"https://www.freepik.com/premium-psd/contact-icon-illustration-isolated_397062168.htm#fromView=keyword&page=1&position=5&uuid=04532b2e-0811-4914-aedc-13911a6f1db2&query=User+Profile"} alt="Profile" />
@@ -27,7 +26,6 @@ export function PortfolioSidebar() {
             <p className="text-portfolio-text-secondary">Full Stack Developer</p>
         </div>
 
-        {/* Skills Section */}
         <div className="mb-8">
             <div className="flex flex-wrap gap-2">
             {skills.map((skill) => (
@@ -42,7 +40,6 @@ export function PortfolioSidebar() {
             </div>
         </div>
 
-        {/* Resume Button */}
         <Button 
             className="mb-8 bg-gradient-primary hover:shadow-accent transition-all duration-300"
             size="lg"
@@ -51,7 +48,6 @@ export function PortfolioSidebar() {
             Resume
         </Button>
 
-        {/* Contact Info */}
         <div className="mb-8">
             <h3 className="text-lg font-semibold text-portfolio-text-primary mb-4">Contact Info</h3>
             <div className="space-y-3">
@@ -70,7 +66,6 @@ export function PortfolioSidebar() {
             </div>
         </div>
 
-        {/* Social Links */}
         <div className="mb-8">
             <h3 className="text-lg font-semibold text-portfolio-text-primary mb-4">Social Links</h3>
             <div className="flex gap-3">
@@ -90,7 +85,6 @@ export function PortfolioSidebar() {
             </div>
         </div>
 
-        {/* Footer */}
         <div className="mt-auto">
             <div className="flex items-center justify-between">
             <span className="text-lg font-bold text-portfolio-text-primary">Portfolio</span>

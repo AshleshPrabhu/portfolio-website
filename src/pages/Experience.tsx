@@ -67,10 +67,7 @@ const Experience = () => {
 
     return (
         <div className="min-h-screen bg-portfolio-bg text-portfolio-text-primary">
-            {/* Mobile Header */}
             <MobileHeader />
-            
-            {/* Desktop Layout */}
             <div className="flex">
                 <PortfolioSidebar />
                 <div className="flex-1 min-h-screen">
