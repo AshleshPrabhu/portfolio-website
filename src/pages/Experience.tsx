@@ -8,61 +8,43 @@ import { Building2, Calendar, MapPin } from "lucide-react";
 const Experience = () => {
     const experiences = [
         {
-        id: 1,
-        title: "Senior Full Stack Developer",
-        company: "TechCorp Solutions",
-        location: "San Francisco, CA",
-        duration: "2022 - Present",
-        description: "Leading development of scalable web applications using React, Node.js, and AWS. Mentoring junior developers and implementing best practices for code quality and deployment.",
-        technologies: ["React", "TypeScript", "Node.js", "AWS", "PostgreSQL", "Docker"],
-        achievements: [
-            "Reduced application load time by 40% through optimization",
-            "Led a team of 5 developers on major product redesign",
-            "Implemented CI/CD pipeline reducing deployment time by 60%"
-        ]
+            id: 1,
+            title: "Backend Developer",
+            company: "TEDxNITK",
+            location: "NITK",
+            duration: "JAN 2025 - present",
+            description: "Contributed to backend of game launched by tedx on its event.",
+            technologies: ["NextJS", "JavaScript"],
+            achievements: [
+                "Wrote Backend of the game launched by TEDxNITK",
+            ]
         },
         {
-        id: 2,
-        title: "Full Stack Developer",
-        company: "Digital Innovations Inc",
-        location: "Austin, TX",
-        duration: "2020 - 2022",
-        description: "Developed and maintained multiple client-facing applications using modern web technologies. Collaborated with design teams to create responsive and user-friendly interfaces.",
-        technologies: ["React", "Next.js", "Express", "MongoDB", "Tailwind CSS"],
-        achievements: [
-            "Built 15+ responsive web applications from scratch",
-            "Improved user engagement by 35% through UX enhancements",
-            "Integrated third-party APIs for payment and analytics"
-        ]
+            id: 2,
+            title: "Full Stack Developer",
+            company: "Freelance",
+            location: "NITK",
+            duration: "3 months",
+            description: "Developed Admin pannel, calendar feature, backend of the website",
+            technologies: ["React", "JavaScript", "MaterialUI", "Freelance"],
+            achievements: [
+                "Built Calendar feature of the website",
+                "Built Admin pannel of the website(ui+backend)",
+            ]
         },
         {
-        id: 3,
-        title: "Frontend Developer",
-        company: "StartupHub",
-        location: "Remote",
-        duration: "2019 - 2020",
-        description: "Focused on creating modern, responsive user interfaces for early-stage startups. Worked closely with founders to translate ideas into functional web applications.",
-        technologies: ["React", "JavaScript", "SASS", "Webpack", "Firebase"],
-        achievements: [
-            "Delivered 8 MVPs for different startups",
-            "Achieved 95% cross-browser compatibility",
-            "Reduced development time by implementing reusable components"
-        ]
+            id: 3,
+            title: "Full Stack Developer",
+            company: "Yuva Vaani",
+            location: "Mangalore ,karnataka,India",
+            duration: "Sep 2024 - Jan 2025",
+            description: "Worked on Map feature using react leaflet , and worked on backend",
+            technologies: ["NextJS", "JavaScript", "MaterialUI", "React-Leaflet"],
+            achievements: [
+                "Implemented map feature using react leaflet",
+                "Located partner universities and its radio stations in map",
+            ]
         },
-        {
-        id: 4,
-        title: "Junior Web Developer",
-        company: "WebCraft Agency",
-        location: "New York, NY",
-        duration: "2018 - 2019",
-        description: "Started career developing websites for small businesses and learning modern web development practices. Gained experience in both frontend and backend technologies.",
-        technologies: ["HTML/CSS", "JavaScript", "PHP", "MySQL", "WordPress"],
-        achievements: [
-            "Created 20+ business websites",
-            "Learned React and modern JavaScript frameworks",
-            "Improved website performance scores by 50%"
-        ]
-        }
     ];
 
     return (
@@ -139,15 +121,15 @@ const Experience = () => {
                         <h3 className="text-xl font-bold text-portfolio-text-primary mb-4">Career Summary</h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             <div className="text-center">
-                            <div className="text-2xl font-bold text-portfolio-accent mb-1">5+</div>
+                            <div className="text-2xl font-bold text-portfolio-accent mb-1">1</div>
                             <div className="text-portfolio-text-secondary">Years Experience</div>
                             </div>
                             <div className="text-center">
-                            <div className="text-2xl font-bold text-portfolio-accent mb-1">50+</div>
+                            <div className="text-2xl font-bold text-portfolio-accent mb-1">3+</div>
                             <div className="text-portfolio-text-secondary">Projects Completed</div>
                             </div>
                             <div className="text-center">
-                            <div className="text-2xl font-bold text-portfolio-accent mb-1">4</div>
+                            <div className="text-2xl font-bold text-portfolio-accent mb-1">2</div>
                             <div className="text-portfolio-text-secondary">Companies</div>
                             </div>
                         </div>

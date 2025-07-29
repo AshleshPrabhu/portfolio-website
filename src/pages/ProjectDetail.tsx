@@ -6,95 +6,142 @@ import { ArrowLeft, Github, ExternalLink, Calendar, Users, Lightbulb, Target } f
 import { PortfolioSidebar } from "@/components/PortfolioSidebar";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { MobileHeader } from "@/components/MobileHeader";
-// import project1 from "@/assets/project-1.jpg";
-// import project2 from "@/assets/project-2.jpg";
-// import project3 from "@/assets/project-3.jpg";
+import aisaas from "@/assets/ai-saas.png"
+import tokenmanager from "@/assets/token-manager.png"
+import webwallet from "@/assets/web-wallet.png"
+import fotodukaan from "@/assets/fotodukaan.png"
+import deardriving from "@/assets/deardriving.png"
+
 
 const projectsData = [
     {
-        id: "paste-vault",
-        title: "Paste Vault",
-        description: "A Simple Rust App which records and stores the clipboard history in real time made with tauri, rust",
-        longDescription: "Paste Vault is a powerful desktop application built with Rust and Tauri that revolutionizes clipboard management. It runs silently in the background, capturing and storing your clipboard history in real-time, allowing you to access previously copied content instantly.",
-        image: "https://www.freepik.com/premium-photo/3d-profile-button_133709881.htm#fromView=keyword&page=1&position=15&uuid=489232b1-a57e-4aa1-b457-f1b8b7b975c8&query=User+Profile",
-        technologies: ["Rust", "Tauri", "React", "TypeScript"],
+        id: "ai-saas",
+        title: "Ai Saas",
+        description: "A Saas built with typescript which uses cloudinary api",
+        longDescription: "A Saas built with typescript which uses cloudinary api for image / video transformation, and display code using monaco editor",
+        image: aisaas,
+        technologies: ["Prisma", "ShadCn", "NextJS", "TypeScript","Tailwind","Razorpay"],
+        githubUrl: "https://github.com/AshleshPrabhu/ai-saas",
+        liveUrl: "https://ai-saas-pink-chi.vercel.app/",
+        duration: "15 days",
+        team: "Solo project",
+        challenges: [
+            "Implementing efficient code display",
+            "Creating starter code for each api",
+        ],
+        features: [
+            "Code display for the feature using monaco",
+            "Dashboard feature for premium user",
+            "Lightweight and performant"
+        ],
+        learnings: [
+            "Learned Razorpay integration",
+            "Learned Monaco integration",
+            "Gained experience with ui"
+        ]
+    },
+    {
+        id: "token-manager",
+        title: "token manager",
+        description: "A token managing website in solana . Create new tokens using token 22 program easily",
+        longDescription: "Token manager is the website which lets you create a token with meta data using solana token 22 program . It also lets you check all of your token.",
+        image: tokenmanager,
+        technologies: ["React", "JavaScript", "Web3Js", "Tailwind","IPFS"],
+        githubUrl: "https://github.com/AshleshPrabhu/token-manager",
+        liveUrl: "https://token-manager-ashy.vercel.app/",
+        duration: "20 days",
+        team: "Solo Project",
+        challenges: [
+            "Using solana web3js in react",
+            "Creating IPFS hash after stroring data in blockchain",
+        ],
+        features: [
+            "Storage of metadata using pinata",
+            "Display of all token present in wallet",
+            "Send token/sol",
+        ],
+        learnings: [
+            "Solana frontend using solana/web3",
+            "Fetching metadata from tokens",
+            "IPFS working"
+        ]
+    },
+    {
+        id: "web-wallet",
+        title: "Web Wallet",
+        description: "A Web based wallet which supports both solana and ethereum chain",
+        longDescription: "A web based wallet which supports multiple wallet for solana and ethereum , with better private key management",
+        image: webwallet,
+        technologies: ["NextJS","Typescript","Tailwind","ethers"],
+        githubUrl: "https://github.com/AshleshPrabhu/web-wallet",
+        liveUrl: "https://web-wallet-lime.vercel.app/",
+        duration: "1 months",
+        team: "Solo project",
+        challenges: [
+            "Implementing secure private key management",
+            "Storing existing wallets",
+            "Fetching the wallets using seed phrase"
+        ],
+        features: [
+            "Private key management using Idex DB",
+            "Easy creating and deleting wallet",
+        ],
+        learnings: [
+            "Learnt different practices of private key management",
+            "Learnt indexdb - crud",
+            "Learnt to fetch wallets in both eth and sol using seed phrase"
+        ]
+    },
+    {
+        id: "foto-dukaan",
+        title: "FotoDukaan ",
+        description: "A Freelancing website for photographers and videographers",
+        longDescription: "A web based wallet which supports multiple wallet for solana and ethereum , with better private key management",
+        image: fotodukaan,
+        technologies:  ["React", "JavaScript", "MaterialUI", "Freelance"],
         githubUrl: "#",
-        liveUrl: "#",
+        liveUrl: "https://fotodukaan.vercel.app/",
         duration: "3 months",
-        team: "Solo project",
+        team: "2 members",
         challenges: [
-        "Implementing efficient real-time clipboard monitoring",
-        "Creating a cross-platform desktop application",
-        "Optimizing memory usage for large clipboard histories"
+            "Implementing admin pannel",
+            "Desinging calendar feature using material ui"
         ],
         features: [
-        "Real-time clipboard history tracking",
-        "Search and filter clipboard entries",
-        "Cross-platform desktop application",
-        "Lightweight and performant"
+            "Admin pannel",
+            "Calendar to set available dates  , book dates",
         ],
         learnings: [
-        "Mastered Rust programming language",
-        "Learned Tauri framework for desktop apps",
-        "Gained experience with cross-platform development"
+            "Learnt to use material ui calendar",
+            "Learnt ui ux",
         ]
     },
     {
-        id: "sushinime",
-        title: "Sushinime",
-        description: "A working Complete anime watching website inspired by Netflix",
-        longDescription: "Sushinime is a comprehensive anime streaming platform that provides a Netflix-like experience for anime enthusiasts. Built with modern web technologies, it offers seamless streaming, user management, and a beautiful interface.",
-        image: "https://www.freepik.com/premium-photo/3d-profile-button_133709881.htm#fromView=keyword&page=1&position=15&uuid=489232b1-a57e-4aa1-b457-f1b8b7b975c8&query=User+Profile",
-        technologies: ["NextJS", "TypeScript", "Consumet", "Redis"],
+        id: "dear-driving",
+        title: "Dear Driving",
+        description: "A Management platform for students , teachers , owner , coordinator of a driving school",
+        longDescription: "A Management platform for driving school and its branches which includes student portal , instructor portal , onwer portal, coordinator portal",
+        image: deardriving,
+        technologies: ["ReactJS", "TypeScript", "Shadcn", "Postgres"],
         githubUrl: "#",
-        liveUrl: "#",
-        duration: "4 months",
-        team: "2 developers",
+        liveUrl: "https://www.deardriving.com/",
+        duration: "5 months",
+        team: "3 members",
         challenges: [
-        "Implementing video streaming with multiple quality options",
-        "Creating a responsive and intuitive user interface",
-        "Optimizing performance for large anime databases"
+            "Implementing dynamic calendar feature",
+            "Balanced , managed schedule implementation",
+            "Implementing progressive web application"
         ],
         features: [
-        "HD video streaming with quality selection",
-        "User authentication and profiles",
-        "Watchlist and favorites management",
-        "Advanced search and filtering"
+            "Dynamic calendar feature",
+            "Normalized database for users handling",
         ],
         learnings: [
-        "Advanced NextJS and TypeScript development",
-        "Video streaming implementation",
-        "Redis caching strategies"
+            "Functionality for calendar feature",
+            "Advanced Typescript",
+            "Impementing progresive web application"
         ]
     },
-    {
-        id: "sushi-stash-api",
-        title: "Sushi Stash API",
-        description: "Added Api Support for developers to use free image hosting",
-        longDescription: "Sushi Stash API is a robust REST API that provides developers with free image hosting capabilities. It offers secure upload, storage, and retrieval of images with various optimization options.",
-        image: "https://www.freepik.com/premium-photo/3d-profile-button_133709881.htm#fromView=keyword&page=1&position=15&uuid=489232b1-a57e-4aa1-b457-f1b8b7b975c8&query=User+Profile",
-        technologies: ["NextJS"],
-        githubUrl: "#",
-        liveUrl: "#",
-        duration: "2 months",
-        team: "Solo project",
-        challenges: [
-        "Implementing secure file upload mechanisms",
-        "Creating rate limiting and abuse prevention",
-        "Optimizing image storage and delivery"
-        ],
-        features: [
-        "RESTful API for image operations",
-        "Multiple image format support",
-        "API key authentication",
-        "Usage analytics and limits"
-        ],
-        learnings: [
-        "API design best practices",
-        "File handling and storage optimization",
-        "Security implementation for public APIs"
-        ]
-    }
 ];
 
 export default function ProjectDetail() {

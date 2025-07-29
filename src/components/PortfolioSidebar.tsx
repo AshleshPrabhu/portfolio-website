@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { MapPin, Mail, Github, Linkedin, Twitter, Download } from "lucide-react";
+import myimg from "@/assets/profile.png"
 
 export function PortfolioSidebar() {
     const skills = [
@@ -19,8 +20,8 @@ export function PortfolioSidebar() {
         <div className="w-80 min-h-screen bg-portfolio-sidebar border-r border-portfolio-border p-6 hidden lg:flex flex-col">
         <div className="text-center mb-8">
             <Avatar className="w-32 h-32 mx-auto mb-4 shadow-accent">
-            <AvatarImage src={"https://www.freepik.com/premium-psd/contact-icon-illustration-isolated_397062168.htm#fromView=keyword&page=1&position=5&uuid=04532b2e-0811-4914-aedc-13911a6f1db2&query=User+Profile"} alt="Profile" />
-            <AvatarFallback>TG</AvatarFallback>
+            <AvatarImage src={myimg} alt="Profile" />
+            <AvatarFallback>AP</AvatarFallback>
             </Avatar>
             <h1 className="text-2xl font-bold text-portfolio-text-primary mb-2">Ashlesh Prabhu</h1>
             <p className="text-portfolio-text-secondary">Full Stack Developer</p>

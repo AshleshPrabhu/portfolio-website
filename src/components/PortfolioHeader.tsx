@@ -32,7 +32,7 @@ export function PortfolioHeader() {
             ))}
             </nav>
 
-            <div className="flex items-center gap-4">
+            {/* <div className="flex items-center gap-4">
             <Select defaultValue="all">
                 <SelectTrigger className="w-48 bg-portfolio-card border-portfolio-border focus:border-portfolio-accent">
                 <Filter className="w-4 h-4 mr-2 text-portfolio-text-secondary" />
@@ -50,7 +50,7 @@ export function PortfolioHeader() {
                 <SelectItem value="ai" className="text-portfolio-text-primary hover:bg-portfolio-hover">AI/ML</SelectItem>
                 </SelectContent>
             </Select>
-            </div>
+            </div> */}
         </div>
         </header>
     );
