@@ -11,9 +11,36 @@ import tokenmanager from "@/assets/token-manager.png"
 import webwallet from "@/assets/web-wallet.png"
 import fotodukaan from "@/assets/fotodukaan.png"
 import deardriving from "@/assets/deardriving.png"
+import ktin from "@/assets/ktin.png"
+import tokendapp from "@/assets/tokendapp.png"
 
 
 const projectsData = [
+    {
+        id: "ktin-react",
+        title: "KTIN",
+        description: "A website which allows videocalling with random users",
+        longDescription: "KTIN is a website which allows you to video call with random users , it is built with react and uses webRTC for video calling",
+        image: ktin,
+        technologies: ["Prisma", "Websockets", "ReactJS", "TypeScript","Tailwind","WebRTC"],
+        githubUrl: "https://github.com/AshleshPrabhu/KTIN-REACT",
+        liveUrl: "https://ktin-react.vercel.app/",
+        duration: "1 month",
+        team: "Solo project",
+        challenges: [
+            "Implementing WebRTC for video calling",
+            "Ensuring smooth user experience"
+        ],
+        features: [
+            "Random video calling",
+            "User authentication",
+            "Responsive design"
+        ],
+        learnings: [
+            "Gained experience with WebRTC",
+            "Improved ReactJS skills",
+        ]
+    },
     {
         id: "ai-saas",
         title: "Ai Saas",
@@ -38,6 +65,31 @@ const projectsData = [
             "Learned Razorpay integration",
             "Learned Monaco integration",
             "Gained experience with ui"
+        ]
+    },
+    {
+        id: "token-dapp",
+        title: "Token Dashboard",
+        description: "A dashboard for managing and visualizing token data on the Ethereum blockchain.",
+        longDescription: "Token Dashboard is a comprehensive platform for users to manage their token assets on the Ethereum blockchain. It provides real-time data visualization and analytics tools(mint , burn , transfer , balance , transaction history).",
+        image: tokendapp,
+        technologies: ["Prisma", "Solidity", "NextJS", "TypeScript","Tailwind","Foundry"],
+        githubUrl: "https://github.com/AshleshPrabhu/token-dapp",
+        liveUrl: "https://token-dapp-rosy.vercel.app/",
+        duration: "1 month",
+        team: "Solo project",
+        challenges: [
+            "Implementing real-time data updates",
+            "Ensuring data accuracy and security"
+        ],
+        features: [
+            "Token balance visualization",
+            "Transaction history tracking",
+            "User-friendly dashboard"
+        ],
+        learnings: [
+            "Gained experience with Ethereum smart contracts and frontend using wagmi , ethers",
+            "Learned about blockchain data structures"
         ]
     },
     {

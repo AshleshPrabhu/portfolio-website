@@ -4,9 +4,20 @@ import tokenmanager from "@/assets/token-manager.png"
 import webwallet from "@/assets/web-wallet.png"
 import fotodukaan from "@/assets/fotodukaan.png"
 import deardriving from "@/assets/deardriving.png"
+import ktin from "@/assets/ktin.png"
+import tokendapp from "@/assets/tokendapp.png"
 
 export function ProjectGrid() {
     const projects = [
+        {
+            id: "ktin-react",
+            title: "KTIN",
+            description: "A website which allows videocalling with random users",
+            image: ktin,
+            technologies: ["Prisma", "Websockets", "ReactJS", "TypeScript","Tailwind","WebRTC"],
+            githubUrl: "https://github.com/AshleshPrabhu/KTIN-REACT",
+            liveUrl: "https://ktin-react.vercel.app/"
+        },
         {
             id: "ai-saas",
             title: "Ai Saas",
@@ -15,6 +26,15 @@ export function ProjectGrid() {
             technologies: ["Prisma", "ShadCn", "NextJS", "TypeScript","Tailwind","Razorpay"],
             githubUrl: "https://github.com/AshleshPrabhu/ai-saas",
             liveUrl: "https://ai-saas-pink-chi.vercel.app/"
+        },
+        {
+            id: "token-dapp",
+            title: "Token Dashboard",
+            description: "A dashboard for managing and visualizing token data on the Ethereum blockchain.",
+            image: tokendapp,
+            technologies: ["Prisma", "Solidity", "NextJS", "TypeScript","Tailwind","Foundry"],
+            githubUrl: "https://github.com/AshleshPrabhu/token-dapp",
+            liveUrl: "https://token-dapp-rosy.vercel.app/"
         },
         {
             id: "token-manager",
