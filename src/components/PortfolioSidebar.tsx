@@ -41,13 +41,13 @@ export function PortfolioSidebar() {
             </div>
         </div>
 
-        <Button 
+        {/* <Button 
             className="mb-8 bg-gradient-primary hover:shadow-accent transition-all duration-300"
             size="lg"
         >
             <Download className="w-4 h-4 mr-2" />
             Resume
-        </Button>
+        </Button> */}
 
         <div className="mb-8">
             <h3 className="text-lg font-semibold text-portfolio-text-primary mb-4">Contact Info</h3>

@@ -59,13 +59,13 @@ export function MobileHeader() {
                     </div>
                 </div>
 
-                <Button 
+                {/* <Button 
                     className="mb-6 bg-gradient-primary hover:shadow-accent transition-all duration-300"
                     size="lg"
                 >
                     <Download className="w-4 h-4 mr-2" />
                     Resume
-                </Button>
+                </Button> */}
 
                 <div className="mb-6">
                     <h3 className="text-base font-semibold text-portfolio-text-primary mb-3">Contact Info</h3>
