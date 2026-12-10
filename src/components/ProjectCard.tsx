@@ -1,103 +1,80 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, ExternalLink, Eye } from "lucide-react";
 import { Link } from "react-router-dom";
+import { categories, type Project } from "@/data/projects";
+import { ProjectCover } from "@/components/ProjectCover";
 
 interface ProjectCardProps {
-    id: string;
-    title: string;
-    description: string;
-    image: string;
-    technologies: string[];
-    githubUrl?: string;
-    liveUrl?: string;
+    project: Project;
+    index: number;
 }
 
-export function ProjectCard({ 
-    id,
-    title, 
-    description, 
-    image, 
-    technologies, 
-    githubUrl, 
-    liveUrl 
-    }: ProjectCardProps) {
+const labelOf = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
+
+export function ProjectCard({ project, index }: ProjectCardProps) {
+    const { id, title, description, technologies, categories: cats, githubUrl, liveUrl } = project;
+    const hasLink = (u?: string) => !!u && u !== "#";
+
     return (
-        <Card className="bg-gradient-card hover:bg-gradient-hover border-portfolio-border shadow-card hover:shadow-hover transition-all duration-300 group">
-        <div className="aspect-video bg-portfolio-card rounded-t-lg overflow-hidden">
-            <img 
-            src={image} 
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            />
-        </div>
-        
-        <CardHeader className="pb-3">
-            <CardTitle className="text-portfolio-text-primary group-hover:text-portfolio-accent transition-colors">
-            {title}
-            </CardTitle>
-            <CardDescription className="text-portfolio-text-secondary text-sm">
-            {description}
-            </CardDescription>
-        </CardHeader>
-
-        <CardContent className="pt-0">
-            <div className="flex flex-wrap gap-1.5 mb-4">
-            {technologies.map((tech) => (
-                <Badge 
-                key={tech}
-                variant="secondary"
-                className="text-xs bg-portfolio-card hover:bg-portfolio-hover border-portfolio-border text-portfolio-text-secondary"
-                >
-                {tech}
-                </Badge>
-            ))}
-            </div>
-
-            <div className="flex gap-2 mb-3">
-            <Button
-                variant="outline"
-                size="sm"
-                className="flex-1 border-portfolio-border hover:bg-portfolio-hover hover:border-portfolio-accent"
-                asChild
+        <article className="group flex flex-col border border-portfolio-border bg-portfolio-card hover:border-portfolio-accent/70 transition-colors duration-300">
+            <Link
+                to={`/project/${id}`}
+                className="relative block aspect-video overflow-hidden border-b border-portfolio-border"
             >
-                <Link to={`/project/${id}`}>
-                <Eye className="w-3 h-3 mr-1" />
-                View Details
-                </Link>
-            </Button>
+                <ProjectCover
+                    project={project}
+                    className="opacity-80 saturate-[0.7] group-hover:opacity-100 group-hover:saturate-100 transition-all duration-500"
+                />
+                <span className="absolute top-3 left-3 font-mono text-[11px] px-1.5 py-0.5 bg-portfolio-bg/85 text-portfolio-text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                </span>
+            </Link>
+
+            <div className="flex flex-col flex-1 p-5">
+                <div className="flex items-baseline justify-between gap-3 mb-2">
+                    <h3 className="font-display text-[28px] leading-none text-portfolio-text-primary">
+                        <Link to={`/project/${id}`} className="group-hover:text-portfolio-accent transition-colors">
+                            {title}
+                        </Link>
+                    </h3>
+                    <span className="eyebrow shrink-0">{labelOf(cats[0])}</span>
+                </div>
+
+                <p className="text-sm leading-relaxed text-portfolio-text-secondary line-clamp-3 mb-4">
+                    {description}
+                </p>
+
+                <p className="font-mono text-[11px] leading-5 text-portfolio-text-secondary/80 mb-5">
+                    {technologies.join(" · ")}
+                </p>
+
+                <div className="mt-auto flex items-center gap-5 pt-4 border-t border-portfolio-border text-sm">
+                    <Link
+                        to={`/project/${id}`}
+                        className="text-portfolio-text-primary hover:text-portfolio-accent transition-colors"
+                    >
+                        Details →
+                    </Link>
+                    {hasLink(githubUrl) && (
+                        <a
+                            href={githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-portfolio-text-secondary hover:text-portfolio-accent transition-colors"
+                        >
+                            Code ↗
+                        </a>
+                    )}
+                    {hasLink(liveUrl) && (
+                        <a
+                            href={liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-portfolio-text-secondary hover:text-portfolio-accent transition-colors"
+                        >
+                            Live ↗
+                        </a>
+                    )}
+                </div>
             </div>
-            
-            <div className="flex gap-2">
-            {githubUrl && (
-                <Button
-                variant="outline"
-                size="sm"
-                className="flex-1 border-portfolio-border hover:bg-portfolio-hover hover:border-portfolio-accent"
-                asChild
-                >
-                <a href={githubUrl} target="_blank" rel="noopener noreferrer">
-                    <Github className="w-3 h-3 mr-1" />
-                    GitHub
-                </a>
-                </Button>
-            )}
-            {liveUrl && (
-                <Button
-                variant="outline"
-                size="sm"
-                className="flex-1 border-portfolio-border hover:bg-portfolio-hover hover:border-portfolio-accent"
-                asChild
-                >
-                <a href={liveUrl} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="w-3 h-3 mr-1" />
-                    Live Demo
-                </a>
-                </Button>
-            )}
-            </div>
-        </CardContent>
-        </Card>
+        </article>
     );
 }

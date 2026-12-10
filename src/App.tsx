@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import Experience from "./pages/Experience";
+import Achievements from "./pages/Achievements";
 import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
 
@@ -19,6 +20,7 @@ const App = () => (
                 <Routes>
                     <Route path="/" element={<Index />} />
                     <Route path="/experience" element={<Experience />} />
+                    <Route path="/achievements" element={<Achievements />} />
                     <Route path="/project/:id" element={<ProjectDetail />} />
                     <Route path="*" element={<NotFound />} />
                 </Routes>
