@@ -5,6 +5,7 @@ import fotodukaan from "@/assets/fotodukaan.png";
 import deardriving from "@/assets/deardriving.png";
 import ktin from "@/assets/ktin.png";
 import refind from "@/assets/refind.png";
+import incident from "@/assets/incident-investigator.png";
 import refindDashboard from "@/assets/refind-dashboard.png";
 import refindLost from "@/assets/refind-lost.png";
 import refindMatch from "@/assets/refind-match.png";
@@ -26,7 +27,7 @@ export interface Project {
     description: string;
     longDescription: string;
     image?: string; 
-    images?: string[]; 
+    images?: string[];
     technologies: string[];
     categories: CategoryId[];
     githubUrl?: string;
@@ -40,6 +41,61 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: "incident-investigator",
+        title: "Incident Investigator",
+        description: "An AI on-call engineer: investigates a broken microservice system, proposes a fix, waits for human approval, applies it and verifies recovery. Benchmarked against a single-agent baseline.",
+        longDescription: "A LangGraph multi-agent workflow that gets paged when a simulated microservice system breaks. Parallel investigators use read-only MCP tools to find the root cause, a verifier challenges it, and a proposer picks restart, rollback or escalation. Write actions pause for human approval (graph interrupt plus a single-use approval slip checked by the MCP server), then recovery is verified rather than assumed. The repo also holds the benchmark: a fault injector, 10 scenarios with ground truth, an alert watcher and a scorer.",
+        image: incident,
+        technologies: ["Python", "LangGraph", "LangChain", "MCP", "FastAPI", "Groq", "PostgreSQL"],
+        categories: ["ai"],
+        githubUrl: "https://github.com/AshleshPrabhu/incident-investigator-agent",
+        duration: "Dec 2026",
+        team: "Solo project",
+        challenges: [
+            "Making write actions safe: approval is enforced in the graph and again in the MCP server",
+            "Running a benchmark on free-tier limits: throttling, retry-after waits, resume-safe reports",
+            "Separating two simultaneous faults (S10), which neither agent solved",
+        ],
+        features: [
+            "Multi-agent graph beat a ReAct baseline: 9/10 vs 5/10 scenarios, 4/5 vs 3/5 on held-out ones",
+            "Rule-based router, parallel investigators and a verifier",
+            "Recovery check after every fix; repeating a failed action is blocked",
+            "Final report built from graph state, so it cannot claim an action that never ran",
+        ],
+        learnings: [
+            "LangGraph state, subgraphs and human-in-the-loop interrupts",
+            "Exposing tools through MCP with approval-gated writes",
+            "Evaluating agents with ground truth and a tuned vs held-out split",
+        ],
+    },
+    {
+        id: "hybrid-rag",
+        title: "HybridRAG",
+        description: "Retrieval-augmented Q&A over PDFs: dense + BM25 search, RRF fusion, cross-encoder reranking and cited answers, with a 31-question eval harness",
+        longDescription: "HybridRAG answers questions over a private set of PDFs using only the retrieved passages, with [n] citations. It fuses dense and BM25 retrieval with Reciprocal Rank Fusion, reranks with a cross-encoder, validates citations, and abstains when the answer isn't in the documents. Retrieval modes were compared on a labelled 31-question set.",
+        technologies: ["Python", "FastAPI", "Streamlit", "ChromaDB", "sentence-transformers", "BM25", "Groq"],
+        categories: ["ai"],
+        githubUrl: "https://github.com/AshleshPrabhu/Hybrid-Search",
+        duration: "Nov 2026",
+        team: "Solo project",
+        challenges: [
+            "Keeping answers grounded: citation validation, one automatic regeneration on failure, explicit abstention",
+            "Measuring retrieval honestly: hit@k, MRR, cost and latency across dense, hybrid and reranked configs",
+            "Reranking fixed every retrieval failure but made one out-of-scope question get answered, which the eval surfaced",
+        ],
+        features: [
+            "Custom BM25 plus ChromaDB dense search, fused with RRF",
+            "Reranking lifted hit@1 from 56% (hybrid) to 80%, and hit@5 from 80% (dense only) to 92%",
+            "Streaming answers over server-sent events",
+            "Retries with backoff and graceful fallback to raw passages",
+        ],
+        learnings: [
+            "How retrieval quality drives answer quality in RAG",
+            "Building an evaluation harness with labelled questions",
+            "Prompting for grounded, citation-checked generation",
+        ],
+    },
+    {
         id: "refind",
         title: "ReFind",
         description: "AI-powered campus lost & found that automatically matches lost and found items using image understanding and vector search",
@@ -49,6 +105,7 @@ export const projects: Project[] = [
         technologies: ["React", "TypeScript", "Firebase", "Gemini Vision", "Vertex AI", "Vector Search", "Cloudinary"],
         categories: ["ai"],
         githubUrl: "https://github.com/AshleshPrabhu/ReFind",
+        liveUrl: "https://refind-ash.vercel.app",
         duration: "Dec 2025 - Jan 2026",
         team: "2 members",
         challenges: [
@@ -95,33 +152,7 @@ export const projects: Project[] = [
             "Backtesting with realistic commission and slippage in Backtrader",
         ],
     },
-    {
-        id: "hybrid-rag",
-        title: "HybridRAG",
-        description: "Retrieval-augmented Q&A over PDFs: dense + BM25 search, RRF fusion, cross-encoder reranking and cited answers, with a 31-question eval harness",
-        longDescription: "HybridRAG answers questions over a private set of PDFs using only the retrieved passages, with [n] citations. It fuses dense and BM25 retrieval with Reciprocal Rank Fusion, reranks with a cross-encoder, validates citations, and abstains when the answer isn't in the documents. Retrieval modes were compared on a labelled 31-question set.",
-        technologies: ["Python", "FastAPI", "Streamlit", "ChromaDB", "sentence-transformers", "BM25", "Groq"],
-        categories: ["ai"],
-        githubUrl: "https://github.com/AshleshPrabhu/Hybrid-Search",
-        duration: "Nov 2026",
-        team: "Solo project",
-        challenges: [
-            "Keeping answers grounded: citation validation, one automatic regeneration on failure, explicit abstention",
-            "Measuring retrieval honestly: hit@k, MRR, cost and latency across dense, hybrid and reranked configs",
-            "Reranking fixed every retrieval failure but made one out-of-scope question get answered, which the eval surfaced",
-        ],
-        features: [
-            "Custom BM25 plus ChromaDB dense search, fused with RRF",
-            "Reranking lifted hit@1 from 56% (hybrid) to 80%, and hit@5 from 80% (dense only) to 92%",
-            "Streaming answers over server-sent events",
-            "Retries with backoff and graceful fallback to raw passages",
-        ],
-        learnings: [
-            "How retrieval quality drives answer quality in RAG",
-            "Building an evaluation harness with labelled questions",
-            "Prompting for grounded, citation-checked generation",
-        ],
-    },
+    
     {
         id: "ktin-react",
         title: "KTIN",
