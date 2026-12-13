@@ -2,10 +2,9 @@ import { Github, Linkedin, Mail, MapPin } from "lucide-react";
 import myimg from "@/assets/profile.png";
 
 const skillGroups = [
-    { label: "Languages", items: ["C++", "C", "Python", "TypeScript", "JavaScript"] },
-    { label: "AI / ML", items: ["RAG", "Gemini API", "Vertex AI", "ChromaDB", "FastAPI"] },
-    { label: "Web", items: ["Next.js", "React", "Angular", "Node.js", "Express", "HTML/CSS", "WebRTC"] },
-    { label: "Data & Cloud", items: ["SQL", "PostgreSQL", "MongoDB", "Prisma", "Firebase", "Vercel"] },
+    { label: "Languages", items: ["C++", "Python", "TypeScript", "JavaScript"] },
+    { label: "AI / Agents", items: ["LangChain", "LangGraph", "MCP", "RAG", "Vertex AI", "Gemini API"] },
+    { label: "Web & Data", items: ["Next.js", "React", "Node.js", "FastAPI", "PostgreSQL", "Firebase"] },
 ];
 
 const socialLinks = [
