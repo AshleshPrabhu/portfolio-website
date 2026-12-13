@@ -19,7 +19,7 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
     return (
         <div>
             <div className="relative aspect-video overflow-hidden border border-portfolio-border bg-portfolio-sidebar">
-                <img src={images[i]} alt={`${title} screenshot ${i + 1}`} className="w-full h-full object-cover" />
+                <img src={images[i]} alt={`${title} screenshot ${i + 1}`} className="w-full h-full object-contain" />
                 {n > 1 && (
                     <>
                         <button

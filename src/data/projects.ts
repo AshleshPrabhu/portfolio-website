@@ -6,6 +6,13 @@ import deardriving from "@/assets/deardriving.png";
 import ktin from "@/assets/ktin.png";
 import refind from "@/assets/refind.png";
 import incident from "@/assets/incident-investigator.png";
+import hybridragArch from "@/assets/hybridrag-architecture.png";
+import quantArch from "@/assets/quantify-architecture.jpg";
+import quantBacktest from "@/assets/quantify-backtest.jpg";
+import quantPerformance from "@/assets/quantify-performance.jpg";
+import quantHome from "@/assets/quantify-home.jpg";
+import quantPortfolio from "@/assets/quantify-portfolio.jpg";
+import quantAnalysis from "@/assets/quantify-analysis.jpg";
 import refindDashboard from "@/assets/refind-dashboard.png";
 import refindLost from "@/assets/refind-lost.png";
 import refindMatch from "@/assets/refind-match.png";
@@ -64,7 +71,7 @@ export const projects: Project[] = [
         ],
         learnings: [
             "LangGraph state, subgraphs and human-in-the-loop interrupts",
-            "Exposing tools through MCP with approval-gated writes",
+            "Exposing tools through Custom MCP with approval-gated writes",
             "Evaluating agents with ground truth and a tuned vs held-out split",
         ],
     },
@@ -75,6 +82,7 @@ export const projects: Project[] = [
         longDescription: "HybridRAG answers questions over a private set of PDFs using only the retrieved passages, with [n] citations. It fuses dense and BM25 retrieval with Reciprocal Rank Fusion, reranks with a cross-encoder, validates citations, and abstains when the answer isn't in the documents. Retrieval modes were compared on a labelled 31-question set.",
         technologies: ["Python", "FastAPI", "Streamlit", "ChromaDB", "sentence-transformers", "BM25", "Groq"],
         categories: ["ai"],
+        image: hybridragArch,
         githubUrl: "https://github.com/AshleshPrabhu/Hybrid-Search",
         duration: "Nov 2026",
         team: "Solo project",
@@ -105,7 +113,6 @@ export const projects: Project[] = [
         technologies: ["React", "TypeScript", "Firebase", "Gemini Vision", "Vertex AI", "Vector Search", "Cloudinary"],
         categories: ["ai"],
         githubUrl: "https://github.com/AshleshPrabhu/ReFind",
-        liveUrl: "https://refind-ash.vercel.app",
         duration: "Dec 2025 - Jan 2026",
         team: "2 members",
         challenges: [
@@ -132,6 +139,8 @@ export const projects: Project[] = [
         longDescription: "Quantify detects market regimes with a 3-state Gaussian HMM on SPY, accepts a regime switch only when a Kolmogorov-Smirnov test confirms the return distribution has really shifted, and routes capital to a regime-specific ETF universe using Merton mean-variance allocation. It ships as a Flask + Streamlit app with paper trading and a cinematic backtest replay.",
         technologies: ["Python", "Flask", "Socket.IO", "Backtrader", "hmmlearn", "Streamlit", "Plotly"],
         categories: ["quant"],
+        image: quantArch,
+        images: [quantBacktest, quantPerformance, quantHome, quantPortfolio, quantAnalysis],
         githubUrl: "https://github.com/AshleshPrabhu/quantify",
         duration: "Jan 2026 - Apr 2026",
         team: "Solo project",
@@ -141,6 +150,7 @@ export const projects: Project[] = [
             "Covariance estimates that stay stable enough to optimise on (shrinkage)",
         ],
         features: [
+            "Backtest 2015-2024: CAGR 10.41%, Sharpe 0.99, max drawdown 19.96% over 136 trades",
             "Regime routing across 9 ETFs: cash in bear, defensive hedges in sideways, risk-on in bull",
             "Merton allocation with EWMA returns, shrunk covariance and regime-scaled risk aversion",
             "JSON-backed paper trading and Plotly dashboards from daily backtest snapshots",
@@ -152,7 +162,6 @@ export const projects: Project[] = [
             "Backtesting with realistic commission and slippage in Backtrader",
         ],
     },
-    
     {
         id: "ktin-react",
         title: "KTIN",
