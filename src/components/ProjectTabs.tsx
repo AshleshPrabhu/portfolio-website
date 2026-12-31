@@ -21,7 +21,7 @@ export function ProjectTabs({ active, onChange }: ProjectTabsProps) {
         <div
             role="tablist"
             aria-label="Project categories"
-            className="flex gap-7 px-6 lg:px-10 overflow-x-auto border-t border-portfolio-border/60 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="project-tabs"
         >
             {tabs.map((tab) => {
                 const isActive = tab.id === active;
@@ -31,14 +31,14 @@ export function ProjectTabs({ active, onChange }: ProjectTabsProps) {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => onChange(tab.id)}
-                        className={`relative shrink-0 py-3.5 text-sm transition-colors ${
+                        className={`project-tab relative shrink-0 py-3.5 text-sm transition-colors ${
                             isActive
                                 ? "text-portfolio-text-primary"
                                 : "text-portfolio-text-secondary hover:text-portfolio-text-primary"
                         }`}
                     >
                         {tab.label}
-                        <sup className={`ml-1 font-mono text-[10px] ${isActive ? "text-portfolio-accent" : ""}`}>
+                        <sup className={`ml-1 font-mono text-[10px] ${isActive ? "text-portfolio-accent-text" : ""}`}>
                             {tab.count}
                         </sup>
                         {isActive && (

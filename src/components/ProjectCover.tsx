@@ -2,13 +2,30 @@ import type { Project } from "@/data/projects";
 
 export function ProjectCover({ project, className = "" }: { project: Project; className?: string }) {
     if (project.image) {
-        return <img src={project.image} alt={project.title} className={`w-full h-full object-cover ${className}`} />;
+        return (
+            <div className={`project-image-frame ${className}`}>
+                <img
+                    src={project.image}
+                    alt={project.title}
+                    className="project-cover-image"
+                    onLoad={(event) => {
+                        const image = event.currentTarget;
+                        const frame = image.parentElement;
+                        if (!frame) return;
+                        image.style.setProperty(
+                            "--image-overflow",
+                            `${Math.max(0, image.getBoundingClientRect().height - frame.clientHeight)}px`,
+                        );
+                    }}
+                />
+            </div>
+        );
     }
     return (
-        <div className={`relative w-full h-full overflow-hidden bg-portfolio-sidebar ${className}`}>
+        <div className={`project-image-frame project-image-placeholder ${className}`}>
             <span
                 aria-hidden
-                className="absolute -bottom-[0.18em] left-6 font-display italic text-[9rem] lg:text-[11rem] leading-none text-portfolio-accent/80"
+                className="project-placeholder-letter font-display"
             >
                 {project.title.charAt(0)}
             </span>

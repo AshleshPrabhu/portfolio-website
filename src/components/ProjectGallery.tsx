@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function ProjectGallery({ images, title }: { images: string[]; title: string }) {
     const [i, setI] = useState(0);
     const n = images.length;
-    const go = (d: number) => setI((cur) => (cur + d + n) % n);
+    const go = useCallback((d: number) => setI((cur) => (cur + d + n) % n), [n]);
 
     useEffect(() => {
         if (n < 2) return;
@@ -14,12 +14,25 @@ export function ProjectGallery({ images, title }: { images: string[]; title: str
         };
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
-    }, [n]);
+    }, [go, n]);
 
     return (
         <div>
-            <div className="relative aspect-video overflow-hidden border border-portfolio-border bg-portfolio-sidebar">
-                <img src={images[i]} alt={`${title} screenshot ${i + 1}`} className="w-full h-full object-contain" />
+            <div className="project-gallery-frame relative aspect-video overflow-hidden border border-portfolio-border">
+                <img
+                    src={images[i]}
+                    alt={`${title} screenshot ${i + 1}`}
+                    className="project-gallery-image"
+                    onLoad={(event) => {
+                        const image = event.currentTarget;
+                        const frame = image.parentElement;
+                        if (!frame) return;
+                        image.style.setProperty(
+                            "--image-overflow",
+                            `${Math.max(0, image.getBoundingClientRect().height - frame.clientHeight)}px`,
+                        );
+                    }}
+                />
                 {n > 1 && (
                     <>
                         <button
