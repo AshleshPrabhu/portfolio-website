@@ -1,7 +1,4 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { PortfolioSidebar } from "@/components/PortfolioSidebar";
-import { PortfolioHeader } from "@/components/PortfolioHeader";
-import { MobileHeader } from "@/components/MobileHeader";
 import { projects } from "@/data/projects";
 import { ProjectCover } from "@/components/ProjectCover";
 import { ProjectGallery } from "@/components/ProjectGallery";
@@ -15,7 +12,7 @@ function Section({ title, items }: { title: string; items: string[] }) {
             <ul className="space-y-3">
                 {items.map((item, i) => (
                     <li key={i} className="flex gap-3 text-portfolio-text-primary/90 leading-relaxed">
-                        <span className="font-mono text-xs text-portfolio-accent pt-1.5">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="font-mono text-xs text-portfolio-accent-text pt-1.5">{String(i + 1).padStart(2, "0")}</span>
                         <span>{item}</span>
                     </li>
                 ))}
@@ -34,10 +31,10 @@ export default function ProjectDetail() {
     if (!project) {
         return (
             <div className="min-h-screen bg-portfolio-bg text-portfolio-text-primary flex items-center justify-center">
-                <div className="text-center">
+                <div className="text-center px-6">
                     <h1 className="font-display text-4xl mb-4">Project not found</h1>
-                    <button onClick={() => navigate("/")} className="text-portfolio-accent hover:underline">
-                        ← Back to portfolio
+                    <button onClick={() => navigate("/work")} className="text-portfolio-accent-text hover:underline">
+                        ← Back to work
                     </button>
                 </div>
             </div>
@@ -45,32 +42,28 @@ export default function ProjectDetail() {
     }
 
     return (
-        <div className="min-h-screen bg-portfolio-bg text-portfolio-text-primary">
-            <MobileHeader />
-            <div className="flex">
-                <PortfolioSidebar />
-                <div className="flex-1 min-w-0 min-h-screen">
-                    <PortfolioHeader />
-                    <main className="p-6 lg:p-10 max-w-5xl">
+        <div className="project-detail-page">
+                    <main>
                         <button
                             onClick={goBack}
-                            className="font-mono text-xs uppercase tracking-[0.14em] text-portfolio-text-secondary hover:text-portfolio-accent transition-colors mb-8"
+                            className="back-link"
                         >
                             ← Back
                         </button>
 
-                        <h1 className="font-display text-5xl lg:text-6xl leading-none mb-5">{project.title}</h1>
-                        <p className="text-lg leading-relaxed text-portfolio-text-secondary max-w-2xl mb-6">
+                        <p className="eyebrow mb-3">{project.duration} · {project.team}</p>
+                        <h1 className="font-display project-detail-title">{project.title}</h1>
+                        <p className="project-detail-description">
                             {project.longDescription}
                         </p>
 
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-8 text-sm">
+                        <div className="project-detail-links">
                             {hasLink(project.liveUrl) && (
                                 <a
                                     href={project.liveUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="px-4 py-2 bg-portfolio-accent text-portfolio-bg font-medium hover:opacity-90 transition-opacity"
+                                    className="text-link"
                                 >
                                     Live demo ↗
                                 </a>
@@ -80,40 +73,36 @@ export default function ProjectDetail() {
                                     href={project.githubUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-portfolio-text-primary hover:text-portfolio-accent transition-colors"
+                                    className="text-link"
                                 >
                                     View code ↗
                                 </a>
                             )}
-                            <span className="eyebrow">{project.duration}</span>
-                            <span className="eyebrow">{project.team}</span>
                         </div>
 
                         {(() => {
                             const shots = [project.image, ...(project.images ?? [])].filter(Boolean) as string[];
                             return shots.length > 0 ? (
-                                <div className="mb-6">
+                                <div className="project-detail-gallery">
                                     <ProjectGallery images={shots} title={project.title} />
                                 </div>
                             ) : (
-                                <div className="aspect-video overflow-hidden border border-portfolio-border mb-6">
+                                <div className="project-detail-gallery aspect-video overflow-hidden">
                                     <ProjectCover project={project} />
                                 </div>
                             );
                         })()}
 
-                        <p className="font-mono text-xs leading-6 text-portfolio-text-secondary mb-12">
+                        <p className="project-detail-technologies">
                             {project.technologies.join(" · ")}
                         </p>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+                        <div className="project-detail-sections">
                             <Section title="Features" items={project.features} />
                             <Section title="Challenges" items={project.challenges} />
                             <Section title="Learnings" items={project.learnings} />
                         </div>
                     </main>
-                </div>
-            </div>
         </div>
     );
 }

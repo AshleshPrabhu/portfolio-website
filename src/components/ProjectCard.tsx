@@ -14,10 +14,10 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     const hasLink = (u?: string) => !!u && u !== "#";
 
     return (
-        <article className="group flex flex-col border border-portfolio-border bg-portfolio-card hover:border-portfolio-accent/70 transition-colors duration-300">
+        <article className="project-card group flex flex-col border border-portfolio-border bg-portfolio-card hover:border-portfolio-accent/70 transition-colors duration-300">
             <Link
                 to={`/project/${id}`}
-                className="relative block aspect-video overflow-hidden border-b border-portfolio-border"
+                className="project-card-cover relative block aspect-video overflow-hidden border-b border-portfolio-border"
             >
                 <ProjectCover
                     project={project}
@@ -31,7 +31,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="flex flex-col flex-1 p-5">
                 <div className="flex items-baseline justify-between gap-3 mb-2">
                     <h3 className="font-display text-[28px] leading-none text-portfolio-text-primary">
-                        <Link to={`/project/${id}`} className="group-hover:text-portfolio-accent transition-colors">
+                        <Link to={`/project/${id}`} className="group-hover:text-portfolio-accent-text transition-colors">
                             {title}
                         </Link>
                     </h3>
@@ -49,7 +49,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 <div className="mt-auto flex items-center gap-5 pt-4 border-t border-portfolio-border text-sm">
                     <Link
                         to={`/project/${id}`}
-                        className="text-portfolio-text-primary hover:text-portfolio-accent transition-colors"
+                        className="text-portfolio-text-primary hover:text-portfolio-accent-text transition-colors"
                     >
                         Details →
                     </Link>
@@ -58,7 +58,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                             href={githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-portfolio-text-secondary hover:text-portfolio-accent transition-colors"
+                            className="text-portfolio-text-secondary hover:text-portfolio-accent-text transition-colors"
                         >
                             Code ↗
                         </a>
@@ -68,7 +68,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                             href={liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-portfolio-text-secondary hover:text-portfolio-accent transition-colors"
+                            className="text-portfolio-text-secondary hover:text-portfolio-accent-text transition-colors"
                         >
                             Live ↗
                         </a>

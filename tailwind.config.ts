@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
@@ -20,7 +21,7 @@ export default {
 		extend: {
 			fontFamily: {
 				sans: ['"Hanken Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-				display: ['"Instrument Serif"', 'ui-serif', 'Georgia', 'serif'],
+				display: ['"Shippori Mincho"', 'ui-serif', 'Georgia', 'serif'],
 				mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
 			},
 			colors: {
@@ -68,14 +69,15 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				portfolio: {
-					bg: 'hsl(var(--portfolio-bg))',
-					sidebar: 'hsl(var(--portfolio-sidebar))',
-					card: 'hsl(var(--portfolio-card))',
-					hover: 'hsl(var(--portfolio-hover))',
-					accent: 'hsl(var(--portfolio-accent))',
-					'text-primary': 'hsl(var(--portfolio-text-primary))',
-					'text-secondary': 'hsl(var(--portfolio-text-secondary))',
-					border: 'hsl(var(--portfolio-border))'
+					bg: 'rgb(var(--portfolio-bg) / <alpha-value>)',
+					sidebar: 'rgb(var(--portfolio-sidebar) / <alpha-value>)',
+					card: 'rgb(var(--portfolio-card) / <alpha-value>)',
+					hover: 'rgb(var(--portfolio-hover) / <alpha-value>)',
+					accent: 'rgb(var(--portfolio-accent) / <alpha-value>)',
+					'accent-text': 'rgb(var(--portfolio-accent-text) / <alpha-value>)',
+					'text-primary': 'rgb(var(--portfolio-text-primary) / <alpha-value>)',
+					'text-secondary': 'rgb(var(--portfolio-text-secondary) / <alpha-value>)',
+					border: 'rgb(var(--portfolio-border) / <alpha-value>)'
 				}
 			},
 			backgroundImage: {
@@ -117,5 +119,5 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [tailwindcssAnimate],
 } satisfies Config;

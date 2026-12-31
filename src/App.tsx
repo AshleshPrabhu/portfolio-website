@@ -2,10 +2,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { ThemeProvider } from "next-themes";
+import { SiteLayout } from "@/components/SiteLayout";
 import Index from "./pages/Index";
-import Experience from "./pages/Experience";
-import Achievements from "./pages/Achievements";
+import Work from "./pages/Work";
 import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
 
@@ -16,15 +17,20 @@ const App = () => (
         <TooltipProvider>
             <Toaster />
             <Sonner />
-            <BrowserRouter>
-                <Routes>
-                    <Route path="/" element={<Index />} />
-                    <Route path="/experience" element={<Experience />} />
-                    <Route path="/achievements" element={<Achievements />} />
-                    <Route path="/project/:id" element={<ProjectDetail />} />
-                    <Route path="*" element={<NotFound />} />
-                </Routes>
-            </BrowserRouter>
+            <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+                <BrowserRouter>
+                    <Routes>
+                        <Route element={<SiteLayout><Outlet /></SiteLayout>}>
+                            <Route path="/" element={<Index />} />
+                            <Route path="/work" element={<Work />} />
+                            <Route path="/project/:id" element={<ProjectDetail />} />
+                            <Route path="/experience" element={<Navigate to="/#experience" replace />} />
+                            <Route path="/achievements" element={<Navigate to="/#wins" replace />} />
+                            <Route path="*" element={<NotFound />} />
+                        </Route>
+                    </Routes>
+                </BrowserRouter>
+            </ThemeProvider>
         </TooltipProvider>
     </QueryClientProvider>
 );

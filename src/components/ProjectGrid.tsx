@@ -2,7 +2,7 @@ import { ProjectCard } from "./ProjectCard";
 import { projects } from "@/data/projects";
 import type { Tab } from "./ProjectTabs";
 
-export function ProjectGrid({ tab }: { tab: Tab }) {
+export function ProjectGrid({ tab, columns = "two" }: { tab: Tab; columns?: "two" | "three" }) {
     const visible = tab === "all" ? projects : projects.filter((p) => p.categories.includes(tab));
 
     if (visible.length === 0) {
@@ -12,7 +12,7 @@ export function ProjectGrid({ tab }: { tab: Tab }) {
     return (
         <div
             key={tab}
-            className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5 p-6 lg:p-10 animate-in fade-in slide-in-from-bottom-1 duration-300"
+            className={`project-grid ${columns === "three" ? "project-grid-three" : "project-grid-two"}`}
         >
             {visible.map((project, index) => (
                 <ProjectCard key={project.id} project={project} index={index} />
